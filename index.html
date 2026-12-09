@@ -46,17 +46,17 @@
       <div>
         <div class="flex flex-wrap items-center gap-2 mb-2">
           <span class="px-2.5 py-0.5 text-xs font-semibold rounded-full bg-[var(--primary)] text-[var(--primary-foreground)]">深圳 · 广州 双城实操版</span>
-          <span class="px-2.5 py-0.5 text-xs font-medium rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)]">6大分类 · 16个专题 · 支持一键复制口令</span>
+          <span class="px-2.5 py-0.5 text-xs font-medium rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)]">7大分类 · 19个专题（含独立线上App羊毛栏目）</span>
           <a href="https://github.com/KimRasak/gz-sz-deals-guide" target="_blank" class="px-2.5 py-0.5 text-xs font-medium rounded-full border border-[var(--border)] hover:bg-[var(--secondary)] transition">🔗 GitHub 仓库</a>
         </div>
         <h1 class="text-xl md:text-2xl font-bold text-[var(--foreground)]">🏙️ 深圳 & 广州 薅羊毛与省钱交互式全攻略</h1>
         <p class="text-sm text-[var(--muted-foreground)] mt-1">
-          涵盖：<strong>政府消费券与国补</strong> · <strong>地铁公交与跨境羊毛</strong> · <strong>超市晚间清仓与剩菜盲盒</strong> · <strong>市民夜校与免费知网</strong> · <strong>银行立减金与工会外挂</strong> · <strong>社康高额报销与免费体检</strong>
+          广深本地 6 大板块（<strong>消费券/育儿国补</strong> · <strong>地铁/深中/机场跨境</strong> · <strong>商超清仓与剩菜盲盒</strong> · <strong>夜校/免费琴房/知网</strong> · <strong>银行与工会</strong> · <strong>社康/早筛/急救</strong>）+ 独立设立 <strong>「网络与 App 线上薅羊毛专区」</strong>
         </p>
         <div class="mt-2.5 flex flex-wrap gap-2 text-xs">
           <span class="px-2.5 py-1 rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-medium">📌 收录要求 1：要没有过期（时效有效）</span>
           <span class="px-2.5 py-1 rounded-lg bg-blue-500/10 text-blue-600 dark:text-blue-400 font-medium">📌 收录要求 2：要可行（入口明确、普通人可实操）</span>
-          <span class="px-2.5 py-1 rounded-lg bg-amber-500/10 text-amber-600 dark:text-amber-400 font-medium">📌 收录要求 3：要有用而不是多余（真省钱，剔除如“提取公积金”等自有资金常规操作）</span>
+          <span class="px-2.5 py-1 rounded-lg bg-amber-500/10 text-amber-600 dark:text-amber-400 font-medium">📌 收录要求 3：要有用而不是多余（真省钱，剔除提取公积金与砍一刀等低效项）</span>
         </div>
       </div>
 
@@ -68,7 +68,7 @@
           <button onclick="setCityFilter('gz')" id="city-btn-gz" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition text-[var(--secondary-foreground)]">仅看广州</button>
         </div>
         <div class="relative">
-          <input type="text" id="global-search" oninput="handleSearch(this.value)" placeholder="搜索：盒马 / 夜校 / 社康 / 颐年卡..." class="w-full sm:w-56 px-3 py-1.5 text-xs rounded-xl bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          <input type="text" id="global-search" oninput="handleSearch(this.value)" placeholder="搜索：育儿 / 价保 / 12306 / 琴房 / 盒马..." class="w-full sm:w-64 px-3 py-1.5 text-xs rounded-xl bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-blue-500" />
         </div>
       </div>
     </div>
@@ -76,25 +76,28 @@
     <!-- Navigation Tabs -->
     <div class="flex flex-wrap gap-2 mt-5 pt-4 border-t border-[var(--border)]">
       <button onclick="switchTab('gov')" id="tab-btn-gov" class="px-3.5 py-2 rounded-lg text-xs md:text-sm font-semibold transition bg-[var(--primary)] text-[var(--primary-foreground)]">
-        1. 🏛️ 政府消费券 & 国补政务
+        1. 🏛️ 政府消费券 & 国补育儿
       </button>
       <button onclick="switchTab('transit')" id="tab-btn-transit" class="px-3.5 py-2 rounded-lg text-xs md:text-sm font-semibold transition bg-[var(--secondary)] text-[var(--secondary-foreground)]">
-        2. 🚇 交通出行 & 港澳跨境
+        2. 🚇 交通出行 & 机场跨境
       </button>
       <button onclick="switchTab('food')" id="tab-btn-food" class="px-3.5 py-2 rounded-lg text-xs md:text-sm font-semibold transition bg-[var(--secondary)] text-[var(--secondary-foreground)]">
         3. 🍱 超市打折雷达 & 剩菜盲盒
       </button>
       <button onclick="switchTab('culture')" id="tab-btn-culture" class="px-3.5 py-2 rounded-lg text-xs md:text-sm font-semibold transition bg-[var(--secondary)] text-[var(--secondary-foreground)]">
-        4. 🏸 体育订场 & 夜校/图书馆
+        4. 🏸 体育订场 & 夜校/琴房
       </button>
       <button onclick="switchTab('bank')" id="tab-btn-bank" class="px-3.5 py-2 rounded-lg text-xs md:text-sm font-semibold transition bg-[var(--secondary)] text-[var(--secondary-foreground)]">
         5. 💳 银行立减金 & 工会外挂
       </button>
       <button onclick="switchTab('health')" id="tab-btn-health" class="px-3.5 py-2 rounded-lg text-xs md:text-sm font-semibold transition bg-[var(--secondary)] text-[var(--secondary-foreground)]">
-        6. 🏥 社康医保 & 免费体检/优待
+        6. 🏥 社康医保 & 早筛/急救
+      </button>
+      <button onclick="switchTab('online')" id="tab-btn-online" class="px-3.5 py-2 rounded-lg text-xs md:text-sm font-semibold transition bg-indigo-500/15 text-indigo-600 dark:text-indigo-300 border border-indigo-500/30">
+        7. 📱 网络/App线上羊毛（独立栏目）
       </button>
       <button onclick="switchTab('tools')" id="tab-btn-tools" class="px-3.5 py-2 rounded-lg text-xs md:text-sm font-semibold transition bg-[var(--secondary)] text-[var(--secondary-foreground)]">
-        7. 📱 必装小程序口令 & 黄金时间轴
+        8. 📋 必装口令 & 黄金时间轴
       </button>
     </div>
   </div>
@@ -168,23 +171,25 @@
         </div>
       </div>
 
-      <!-- Skill Subsidies & Youth Housing -->
+      <!-- Childcare, Skill Subsidies, Tax & Youth Housing -->
       <div class="deal-card bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 shadow-sm" data-city="all">
         <div class="flex items-center justify-between mb-3">
-          <span class="px-2.5 py-0.5 text-xs font-bold rounded-full bg-purple-500/15 text-purple-500">广深打工人必领</span>
-          <span class="text-xs font-semibold text-purple-500">现金补贴 ¥1,000～¥3,000</span>
+          <span class="px-2.5 py-0.5 text-xs font-bold rounded-full bg-purple-500/15 text-purple-500">广深家庭 & 打工人必领</span>
+          <span class="text-xs font-semibold text-purple-500">现金补贴 ¥1,000～¥10,800</span>
         </div>
-        <h3 class="text-base font-bold mb-2">🎓 考证领技能补贴 + 广州基层就业补贴3000元 + 青年驿站</h3>
-        <p class="text-xs text-[var(--muted-foreground)] mb-3">在职交社保即可解锁的官方真金白银补贴与安居减免福利，手机线上零跑腿办理。</p>
+        <h3 class="text-base font-bold mb-2">👶 国家育儿补贴(3600/年) · 考证领钱 · 租房个税1500/月</h3>
+        <p class="text-xs text-[var(--muted-foreground)] mb-3">官方真金白银现金补贴、免税退税与免费公益培训，全程手机零跑腿申领。</p>
         <ul class="text-xs space-y-2 mb-4">
-          <li>• <strong>职业技能提升补贴</strong>：考取目录内职业技能等级证书（初级1000元/中级1500元/高级2000~3000元），线上申领现金；软考/教资/注会等证书次年可报 <strong>3600元个税继续教育定额扣除</strong>。</li>
-          <li>• <strong>广州应届生基层就业补贴（¥3,000）</strong>：毕业2年内高校毕业生在广州中小微企业签1年以上合同并连续缴满6个月社保，可申领<strong>一次性3000元</strong>（注：深圳原基层就业补贴已停办，谨防过期旧帖误导）。</li>
-          <li>• <strong>免费青年驿站 & 6折保租房</strong>：来深/来穗求职可申请免费住 7～15 天青年驿站；符合条件可申租约市场价 6 折的政府保障性租赁住房。</li>
+          <li>• <strong>国家育儿补贴（每孩每年 ¥3,600，免个税！）</strong>：3 岁以下广东（广深）户籍婴幼儿按年度申领（连领 3 年共 <strong>¥10,800</strong>，一/二/三孩均可叠加），在 `粤省事` 或 `育儿补贴` 小程序在线申报。</li>
+          <li>• <strong>考证领技能补贴 + 广东免费公益培训</strong>：考目录内技能证领 <strong>1000～3000 元</strong>；广深人社局“粤菜师傅/南粤家政/广东技工”常设<strong>免费烘焙/烹饪/家政培训班</strong>。</li>
+          <li>• <strong>广深个税两项必填扣除</strong>：广深无房租房享一线最高档 <strong>1500 元/月（18,000 元/年）</strong>租房专项扣除；当年考证再叠加 <strong>3600 元</strong>继续教育扣除！</li>
+          <li>• <strong>广州应届生基层补贴(¥3,000) & 青年驿站</strong>：广州毕业2年内中小微企业连续社保满6个月领3000元（深圳已停办谨防旧帖）；广深求职可免费住 7～15 天青年驿站与申租6折保租房。</li>
         </ul>
         <div class="flex flex-wrap gap-1.5 pt-3 border-t border-[var(--border)]">
+          <button onclick="copyText('育儿补贴')" class="copy-btn px-2.5 py-1 text-xs rounded-lg bg-purple-500/10 text-purple-500 font-semibold hover:opacity-80">📋 小程序：育儿补贴</button>
           <button onclick="copyText('粤省事')" class="copy-btn px-2.5 py-1 text-xs rounded-lg bg-[var(--secondary)] hover:opacity-80">📋 小程序：粤省事</button>
+          <button onclick="copyText('个人所得税')" class="copy-btn px-2.5 py-1 text-xs rounded-lg bg-[var(--secondary)] hover:opacity-80">📋 App：个人所得税</button>
           <button onclick="copyText('青年驿站')" class="copy-btn px-2.5 py-1 text-xs rounded-lg bg-[var(--secondary)] hover:opacity-80">📋 小程序：青年驿站</button>
-          <button onclick="copyText('i深圳')" class="copy-btn px-2.5 py-1 text-xs rounded-lg bg-[var(--secondary)] hover:opacity-80">📋 App：i深圳(保租房)</button>
         </div>
       </div>
     </div>
@@ -215,42 +220,51 @@
         <div class="p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/30">
           <div class="font-semibold text-amber-500">广州·羊城通同一账号实付</div>
           <div id="calc-gz-total" class="text-xl font-bold mt-1">¥208.0 <span class="text-xs font-normal text-emerald-500">(省 ¥56.0)</span></div>
-          <div id="calc-gz-tip" class="text-[var(--muted-foreground)] mt-1">满80元后8折，满200元后5折！务必固定同一张卡/码</div>
+          <div id="calc-gz-tip" class="text-[var(--muted-foreground)] mt-1">满80元后8折，满200元后5折（取消封顶）！务必固定同一账号</div>
         </div>
         <div class="p-3.5 rounded-xl bg-blue-500/10 border border-blue-500/30">
           <div class="font-semibold text-blue-500">深圳·深圳通NFC / 乘车券组合</div>
           <div id="calc-sz-total" class="text-xl font-bold mt-1">¥206.8 <span class="text-xs font-normal text-emerald-500">(省 ¥57.2)</span></div>
-          <div class="text-[var(--muted-foreground)] mt-1">地铁95折/公交65~8折 + 90分钟换乘减0.4元 + 云闪付/数币周卡</div>
+          <div class="text-[var(--muted-foreground)] mt-1">地铁95折/公交65~8折 + 90分钟换乘减0.4元 + 碳积分/周卡</div>
         </div>
       </div>
     </div>
 
     <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
       <div class="deal-card bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 shadow-sm" data-city="all">
-        <h3 class="text-base font-bold mb-2">🌱 碳普惠白拿乘车券 & 数币/云闪付立减</h3>
+        <h3 class="text-base font-bold mb-2">🌱 双城碳普惠换券 & 深中跨市公交(15元起)</h3>
+        <ul class="text-xs space-y-2 text-[var(--muted-foreground)] mb-3">
+          <li>• <strong>深圳“低碳星球”/“全民碳路”</strong>：微信搜 `低碳星球` 或深圳通 App“全民碳路”，日常刷码攒碳积分<strong>0成本兑换深圳通乘车券与餐饮券</strong>。</li>
+          <li>• <strong>广州“羊城通碳币”换乘车券</strong>：用 `羊城通乘车码` / `羊城通 App` 刷码坐地铁公交，每消费 1 元积 1 碳币，可在 `羊城通×穗康生活` 免费换乘车券！</li>
+          <li>• <strong>深中通道跨市公交专线</strong>：深圳前海湾 ⇄ 中山博览中心/人才港仅 <strong>15～18 元</strong>；广州南沙蕉门 ⇄ 深圳前海湾/深圳湾口岸仅 <strong>25～30 元</strong>！</li>
+        </ul>
+        <div class="flex flex-wrap gap-1.5 pt-2 border-t border-[var(--border)]">
+          <button onclick="copyText('低碳星球')" class="copy-btn px-2 py-1 text-xs rounded-lg bg-[var(--secondary)] hover:opacity-80">📋 低碳星球</button>
+          <button onclick="copyText('羊城通乘车码')" class="copy-btn px-2 py-1 text-xs rounded-lg bg-[var(--secondary)] hover:opacity-80">📋 羊城通乘车码</button>
+          <button onclick="copyText('深巴出行')" class="copy-btn px-2 py-1 text-xs rounded-lg bg-[var(--secondary)] hover:opacity-80">📋 深巴出行(深中公交)</button>
+        </div>
+      </div>
+
+      <div class="deal-card bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 shadow-sm" data-city="all">
+        <h3 class="text-base font-bold mb-2">🅿️ 路边20点后免费停 · 商场停车 · 夜间谷电</h3>
         <ul class="text-xs space-y-2 text-[var(--muted-foreground)]">
-          <li>• <strong>“低碳星球”/“全民碳路”白拿乘车券</strong>：微信搜 `低碳星球` 小程序或打开 `深圳通 App -> 全民碳路`，日常刷码坐地铁公交自动攒碳积分，<strong>0成本免费兑换深圳通乘车券与餐饮券</strong>！</li>
-          <li>• <strong>广州地铁/羊城通同码同权</strong>：满80元后8折、<strong>满200元后5折（已取消400元封顶限制！）</strong>；广东城际支持广州地铁App直接刷码进站。</li>
-          <li>• <strong>深圳通权益中心 & 支付宝周卡</strong>：绑卡领 1 分钱乘车或 1.99 元买地铁公交周卡。</li>
+          <li>• <strong>广深市政路边夜间/周末早间全免费</strong>：深圳 `宜停车` 及广州多数行政区道路合规泊位，<strong>工作日 20:00～次日 07:30 免费</strong>，<strong>周末及节假日 20:00～次日 10:00 免费</strong>（广州另享15分钟内免费）！</li>
+          <li>• <strong>核心商场积分免停</strong>：深圳万象天地(一点万象)、壹方城(壹方汇)、卓悦中心；广州正佳、天河城、天环、K11 绑车牌积分免停 1～2 小时。</li>
+          <li>• <strong>新能源夜间谷电</strong>：晚 23:00–早 07:00 快充仅 <strong>0.55～0.75 元/度</strong>，比白天省一半。</li>
         </ul>
       </div>
 
       <div class="deal-card bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 shadow-sm" data-city="all">
-        <h3 class="text-base font-bold mb-2">🅿️ 核心商场免费停车 & 夜间谷电</h3>
-        <ul class="text-xs space-y-2 text-[var(--muted-foreground)]">
-          <li>• <strong>深圳商场停车</strong>：万象天地/深圳湾万象城（一点万象App积分兑1~2小时）、壹方城（壹方汇签到积分抵扣）、卓悦中心（首绑车牌减免）。</li>
-          <li>• <strong>广州商场停车</strong>：正佳广场、天河城、天环、K11 提前在公众号绑车牌用会员积分或消费小票免 1～2 小时。</li>
-          <li>• <strong>新能源充电</strong>：晚 23:00–早 07:00 谷电时段快充仅 <strong>0.55～0.75 元/度</strong>，比白天省一半。</li>
+        <h3 class="text-base font-bold mb-2">🇭🇰 港铁直刷/特惠站 & 白云/宝安机场隐藏羊毛</h3>
+        <ul class="text-xs space-y-2 text-[var(--muted-foreground)] mb-3">
+          <li>• <strong>交通联合卡直刷 + 港铁特惠站拍卡立减</strong>：带“交通联合”标志的深圳通/羊城通直刷港铁；在深圳 4 号线福田口岸/福民/会展中心及 13 号线深大站拍八达通进港可享 <strong>3～6 港元</strong> 车费减免（香港境内特惠站减 2 港元）！</li>
+          <li>• <strong>白云(南航) & 宝安(深航)中转免费住酒店</strong>：符合跨夜/衔接时长条件的中转旅客，可在南航/深航 App 免费预订一晚合作星级酒店（含早+接送机）。</li>
+          <li>• <strong>机场“易安检”免费快速通道</strong>：支付宝搜 **`易安检`** 提前预约，白云 T1/T2 与宝安 T3 享专用通道免掏电脑/充电宝秒过！</li>
         </ul>
-      </div>
-
-      <div class="deal-card bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 shadow-sm" data-city="all">
-        <h3 class="text-base font-bold mb-2">🇭🇰 交通联合卡直刷港铁 & 跨境大巴/汇率券</h3>
-        <ul class="text-xs space-y-2 text-[var(--muted-foreground)]">
-          <li>• <strong>深圳通/羊城通直刷香港港铁</strong>：带<strong>“交通联合”</strong>标志的实体卡或手机NFC卡（余额≥50元）可直接刷香港港铁闸机，自动按汇率扣人民币！</li>
-          <li>• <strong>深港/穗港大巴省一半</strong>：走<strong>莲塘口岸</strong>（城巴B7/B8仅10~15港币）或美团团购<strong>深圳湾/广州市区跨境大巴往返套票</strong>，比坐港铁/高铁省近一半！</li>
-          <li>• <strong>必领汇率红包</strong>：过关前打开支付宝“惠出境”、微信“游港澳”小程序领黑钻汇率券与商家券。</li>
-        </ul>
+        <div class="flex flex-wrap gap-1.5 pt-2 border-t border-[var(--border)]">
+          <button onclick="copyText('易安检')" class="copy-btn px-2 py-1 text-xs rounded-lg bg-blue-500/10 text-blue-500 font-semibold hover:opacity-80">📋 支付宝搜：易安检</button>
+          <button onclick="copyText('游港澳')" class="copy-btn px-2 py-1 text-xs rounded-lg bg-[var(--secondary)] hover:opacity-80">📋 小程序：游港澳</button>
+        </div>
       </div>
     </div>
   </div>
@@ -262,7 +276,7 @@
       <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-[var(--border)]">
         <div>
           <h3 class="text-base font-bold">⏰ 广深商超晚间清仓 & 剩菜盲盒实时雷达</h3>
-          <p class="text-xs text-[var(--muted-foreground)]">拖动时间滑块查看下午 16:00 至深夜 22:30 各大超市与烘焙店的实时折扣力度</p>
+          <p class="text-xs text-[var(--muted-foreground)]">拖动时间滑块查看下午 16:00 至深夜 22:30 各大超市（含胖东来调改永辉、朴朴/小象）与烘焙店的实时折扣力度</p>
         </div>
         <div class="flex items-center gap-3">
           <span class="text-xs text-[var(--muted-foreground)]">当前模拟时间：</span>
@@ -270,24 +284,24 @@
           <input type="range" id="radar-time-slider" min="16" max="22.5" step="0.5" value="20.5" oninput="updateSupermarketRadar(this.value)" class="w-36 accent-blue-600">
         </div>
       </div>
-      <div id="radar-cards-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 mt-4 text-xs">
+      <div id="radar-cards-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mt-4 text-xs">
         <!-- Populated dynamically by JS -->
       </div>
     </div>
 
     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
       <div class="deal-card bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 shadow-sm" data-city="all">
-        <h3 class="text-base font-bold mb-2">🥐 剩菜盲盒小程序（3～4折吃网红烘焙）</h3>
-        <p class="text-xs text-[var(--muted-foreground)] mb-3">当日现做未售罄的欧包、吐司、甜品、轻食沙拉，通常在 16:00–18:00 放库存，20:00–21:30 到店自提。</p>
+        <h3 class="text-base font-bold mb-2">🥐 剩菜盲盒小程序（3～4折）& 好特卖/胖永辉捡漏</h3>
+        <p class="text-xs text-[var(--muted-foreground)] mb-3">当日现做未售罄欧包、甜品轻食 16:00–18:00 放库存，20:00–21:30 到店自提。</p>
         <ul class="text-xs space-y-2 mb-4">
-          <li>• <strong>惜食魔法袋</strong>：广深覆盖最广，原价 40～60 元面包袋仅售 <strong>13.9～19.9 元</strong>。</li>
-          <li>• <strong>米粒盒子 / 兜着走 / 趣小袋</strong>：搜索家或公司附近 2 公里内门店并开启“上架提醒”。</li>
-          <li>• <strong>保鲜技巧</strong>：吃不完的欧包吐司密封放冰箱<strong>冷冻室</strong>，吃前空气炸锅 160°C 复烤 4 分钟即恢复酥脆。</li>
+          <li>• <strong>惜食魔法袋 / 米粒盒子 / 兜着走</strong>：原价 40～60 元面包袋仅售 <strong>13.9～19.9 元</strong>；吃不完放冷冻室，空气炸锅 160°C 复烤 4 分钟恢复酥脆。</li>
+          <li>• <strong>永辉“胖东来调改店”（胖永辉）</strong>：深圳卓悦汇/宝安大仟里/福田iN/龙岗星河、广州丽影/中华广场/天娱/领展/南沙万达均已落地，<strong>每晚 20:00–20:30 后</strong>烘焙熟食开启日清打折！</li>
+          <li>• <strong>好特卖 (HotMaxx) & 朴朴/小象晚间特惠</strong>：好特卖全天 <strong>2～5 折</strong>买大牌饮料零食洗护尾货；朴朴与小象超市每晚 20:00 后线上鲜食清仓。</li>
         </ul>
         <div class="flex flex-wrap gap-1.5 pt-3 border-t border-[var(--border)]">
           <button onclick="copyText('惜食魔法袋')" class="copy-btn px-2.5 py-1 text-xs rounded-lg bg-[var(--secondary)] hover:opacity-80">📋 小程序：惜食魔法袋</button>
           <button onclick="copyText('米粒盒子')" class="copy-btn px-2.5 py-1 text-xs rounded-lg bg-[var(--secondary)] hover:opacity-80">📋 小程序：米粒盒子</button>
-          <button onclick="copyText('兜着走')" class="copy-btn px-2.5 py-1 text-xs rounded-lg bg-[var(--secondary)] hover:opacity-80">📋 小程序：兜着走</button>
+          <button onclick="copyText('好特卖')" class="copy-btn px-2.5 py-1 text-xs rounded-lg bg-[var(--secondary)] hover:opacity-80">📋 地图搜：好特卖</button>
         </div>
       </div>
 
@@ -295,7 +309,7 @@
         <h3 class="text-base font-bold mb-2">🍲 霸王餐免费试、社区饭堂与每周餐饮日历</h3>
         <ul class="text-xs space-y-2 text-[var(--muted-foreground)] mb-4">
           <li>• <strong>大众点评“免费试”</strong>：保持 Lv4+ 每周把同城全部霸王餐点一遍报名，月均中 1～2 次免费双人正餐/下午茶。</li>
-          <li>• <strong>美团“拼好饭”</strong>：老乡鸡、真功夫、猪角、大米先生、瑞幸、古茗单人餐含配送仅 <strong>9.9～15.9 元</strong>。</li>
+          <li>• <strong>美团“拼好饭” & 三大外卖交叉比价</strong>：拼好饭单人餐含配送仅 <strong>9.9～15.9 元</strong>；点大牌快餐/奶茶前务必对比美团、淘宝闪购、京东外卖三家神券（详见第 7 独立线上栏目）。</li>
           <li>• <strong>社区/长者饭堂（年轻人也能吃！）</strong>：广深各街道的长者饭堂对全市民开放，两荤一素+例汤现炒粤菜仅 <strong>12～18 元</strong>。</li>
           <li>• <strong>固定折扣日</strong>：周一麦当劳免费鸡块券 · 周二永旺会员日/达美乐7折 · 周三招行5折/必胜客尖叫日 · 周四肯德基疯狂星期四。</li>
         </ul>
@@ -309,36 +323,36 @@
       <div class="deal-card bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 shadow-sm" data-city="sz">
         <div class="flex items-center justify-between mb-2">
           <span class="px-2.5 py-0.5 text-xs font-bold rounded-full bg-blue-500/15 text-blue-500">深圳文体福利</span>
-          <span class="text-xs font-semibold text-emerald-500">0元预约学校球场 / 抢6折体育券</span>
+          <span class="text-xs font-semibold text-emerald-500">0元约学校球场/琴房 + 生日免票</span>
         </div>
-        <h3 class="text-base font-bold mb-2">🏸 “i深圳”体育场馆一键预约 & 美丽星期天音乐会</h3>
+        <h3 class="text-base font-bold mb-2">🏸 “i深圳”体育订场 · 文化馆新馆免费琴房 · 生日免票</h3>
         <ul class="text-xs space-y-2 text-[var(--muted-foreground)] mb-4">
-          <li>• <strong>1800+所中小学球场免费开放</strong>：打开 `i深圳` App -> 体育场馆一键预约，家附近的公办学校田径场、室外篮球场在非教学时段 <strong>0 元预约入校锻炼</strong>。</li>
-          <li>• <strong>“深i公园”露营导览 & 车位预约</strong>：微信搜 `深i公园` 查全市免费公园合法帐篷区，提前预约深圳湾/莲花山/仙湖等公园低价车位。</li>
-          <li>• <strong>深圳景区生日当天免票/半价</strong>：<strong>小梅沙海洋世界生日当天免票</strong>！欢乐谷、世界之窗、深圳野生动物园生日当天凭身份证窗口购票享 <strong>5折半价</strong>。</li>
+          <li>• <strong>1800+所中小学球场免费开放</strong>：`i深圳` App -> 体育场馆一键预约，公办学校跑道、篮球场非教学时段 <strong>0 元预约</strong>。</li>
+          <li>• <strong>深圳市文化馆新馆（龙华民治站A口）0元约琴房/舞蹈室/录音棚</strong>：关注 `深圳市文化馆` 实名预约，市面 50～150 元/小时的专业钢琴房、舞蹈排练厅与录音棚全免费！</li>
+          <li>• <strong>“深i公园”露营 & 深圳景区生日免票/半价</strong>：<strong>小梅沙海洋世界生日当天免票</strong>；欢乐谷/世界之窗/动物园生日 <strong>5折半价</strong>；`深i公园` 查合法帐篷区与低价车位预约。</li>
         </ul>
         <div class="flex flex-wrap gap-1.5 pt-3 border-t border-[var(--border)]">
           <button onclick="copyText('i深圳')" class="copy-btn px-2.5 py-1 text-xs rounded-lg bg-[var(--secondary)] hover:opacity-80">📋 App/小程序：i深圳</button>
+          <button onclick="copyText('深圳市文化馆')" class="copy-btn px-2.5 py-1 text-xs rounded-lg bg-blue-500/10 text-blue-500 font-semibold hover:opacity-80">📋 公众号：深圳市文化馆(免费琴房)</button>
           <button onclick="copyText('深i公园')" class="copy-btn px-2.5 py-1 text-xs rounded-lg bg-[var(--secondary)] hover:opacity-80">📋 小程序：深i公园</button>
-          <button onclick="copyText('深圳音乐厅')" class="copy-btn px-2.5 py-1 text-xs rounded-lg bg-[var(--secondary)] hover:opacity-80">📋 公众号：深圳音乐厅</button>
         </div>
       </div>
 
       <div class="deal-card bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 shadow-sm" data-city="gz">
         <div class="flex items-center justify-between mb-2">
           <span class="px-2.5 py-0.5 text-xs font-bold rounded-full bg-amber-500/15 text-amber-500">广州文体福利</span>
-          <span class="text-xs font-semibold text-emerald-500">每周14小时免费 + 长隆生日半价</span>
+          <span class="text-xs font-semibold text-emerald-500">每周14h免费 + 文化馆免费排练厅</span>
         </div>
-        <h3 class="text-base font-bold mb-2">🏟️ 广州“群体通”订场 · 白鹅潭免费逛 · 长隆生日 5 折</h3>
+        <h3 class="text-base font-bold mb-2">🏟️ 广州“群体通”订场 · 文化馆免费琴房 · 长隆生日 5 折</h3>
         <ul class="text-xs space-y-2 text-[var(--muted-foreground)] mb-4">
-          <li>• <strong>群体通 1414 惠民开放</strong>：天河体育中心、越秀山体育场、广州体育馆等市属场馆每周固定时段免费或半价（10~25元/小时），在 `群体通` 小程序还可领 10～30 元运动券。</li>
-          <li>• <strong>广州长隆生日当天门票 & 自助餐 5 折</strong>：至少<strong>提前1天</strong>在 `长隆旅游` 小程序注册会员，生日当天持身份证享欢乐世界/动物世界/水上乐园<strong>正价票 5 折 + 酒店自助餐 5 折</strong>！</li>
-          <li>• <strong>顶级免费艺术场馆</strong>：白鹅潭大湾区艺术中心、广州市文化馆新馆、广东省博物馆全部 <strong>0 元预约</strong>。</li>
+          <li>• <strong>群体通 1414 惠民开放</strong>：天河体育中心、越秀山等市属场馆每周免费/半价（10~25元/小时），在 `群体通` 还可领 10～30 元运动券。</li>
+          <li>• <strong>广州市文化馆新馆（海珠湖畔）0元约琴房/舞蹈排练室</strong>：除免费逛岭南园林外，关注 `广州市文化馆` 还可申请预约馆内免费器乐琴房、舞蹈厅与录音创作设施！</li>
+          <li>• <strong>广州长隆生日门票 & 自助餐 5 折</strong>：至少<strong>提前1天</strong>在 `长隆旅游` 注册会员，生日当天享门票 5 折 + 酒店自助餐 5 折；白鹅潭大湾区艺术中心/粤博全部 0 元预约。</li>
         </ul>
         <div class="flex flex-wrap gap-1.5 pt-3 border-t border-[var(--border)]">
           <button onclick="copyText('群体通')" class="copy-btn px-2.5 py-1 text-xs rounded-lg bg-[var(--secondary)] hover:opacity-80">📋 小程序：群体通</button>
-          <button onclick="copyText('长隆旅游')" class="copy-btn px-2.5 py-1 text-xs rounded-lg bg-[var(--secondary)] hover:opacity-80">📋 小程序：长隆旅游(生日5折)</button>
-          <button onclick="copyText('广东省博物馆')" class="copy-btn px-2.5 py-1 text-xs rounded-lg bg-[var(--secondary)] hover:opacity-80">📋 公众号：广东省博物馆</button>
+          <button onclick="copyText('广州市文化馆')" class="copy-btn px-2.5 py-1 text-xs rounded-lg bg-amber-500/10 text-amber-500 font-semibold hover:opacity-80">📋 公众号：广州市文化馆(免费排练)</button>
+          <button onclick="copyText('长隆旅游')" class="copy-btn px-2.5 py-1 text-xs rounded-lg bg-[var(--secondary)] hover:opacity-80">📋 小程序：长隆旅游</button>
         </div>
       </div>
 
@@ -351,15 +365,15 @@
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs text-[var(--muted-foreground)]">
           <div>
             <div class="font-bold text-[var(--foreground)] mb-1">1. 市民夜校 / 青年夜校抢课</div>
-            <p>涵盖瑜伽、爵士舞、声乐、钢琴、短视频剪辑、咖啡拉花、非遗手作等。文化馆/团委/工会公益班 <strong>0 元免费</strong>，普惠班仅 <strong>30～40 元/节</strong>！关注 `深圳市文化馆`、`青春深圳`、`广州市文化馆`、`广州青年` 秒杀。</p>
+            <p>涵盖瑜伽、爵士舞、声乐、钢琴、短视频剪辑、咖啡拉花、非遗手作等。文化馆/团委/工会公益班 <strong>0 元免费</strong>，普惠班仅 <strong>30～40 元/节</strong>！每年 3/7/9 月集中秒杀。</p>
           </div>
           <div>
             <div class="font-bold text-[var(--foreground)] mb-1">2. 读者证免费远程用知网 & 看网课</div>
-            <p>线上免押金 1 分钟办深图或广图读者证，登录官网“数字资源”，即可在家免费下载 <strong>中国知网(CNKI)论文、万方、维普</strong>，免费看 <strong>博看高清杂志、新东方雅思托福考研全套视频网课</strong>！</p>
+            <p>线上免押金 1 分钟办深图或广图读者证，登录官网“数字资源”，在家免费下载 <strong>中国知网(CNKI)论文、万方、维普</strong>，免费看 <strong>博看高清杂志、新东方雅思托福考研全套网课</strong>！</p>
           </div>
           <div>
             <div class="font-bold text-[var(--foreground)] mb-1">3. 免费测体脂/骨密度 & 免费自习室</div>
-            <p>广深各区<strong>国民体质测定站/体科所</strong>凭身份证免费测人体成分(InBody体脂率)、超声骨密度与心肺功能；地图搜家附近的<strong>党群服务中心</strong>或预约<strong>南山书房/福田百姓书房(24h)</strong>，享免费冷气插座Wi-Fi自习一整天！</p>
+            <p>广深各区<strong>国民体质测定站/体科所</strong>凭身份证免费测 InBody 体脂率与超声骨密度；地图搜<strong>党群服务中心</strong>或预约<strong>南山书房/福田百姓书房(24h)</strong>免费吹冷气自习一整天！</p>
           </div>
         </div>
       </div>
@@ -413,18 +427,18 @@
       <div class="deal-card bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 shadow-sm" data-city="all">
         <div class="flex items-center justify-between mb-2">
           <span class="px-2.5 py-0.5 text-xs font-bold rounded-full bg-emerald-500/15 text-emerald-500">门诊报销 75%～85%</span>
-          <span class="text-xs text-[var(--muted-foreground)]">拔牙/补牙/针灸理疗/开药必看</span>
+          <span class="text-xs text-[var(--muted-foreground)]">看病买药 & 免费洗牙必看</span>
         </div>
-        <h3 class="text-base font-bold mb-2">🏥 社康/小点高额报销 · “粤医保”买药比价 · “深圳惠民保”免费洗牙</h3>
+        <h3 class="text-base font-bold mb-2">🏥 社康/小点高额报销 · “粤医保”比价 · 惠民保洗牙/穗岁康</h3>
         <ul class="text-xs space-y-2 text-[var(--muted-foreground)] mb-4">
           <li>• <strong>深圳社康 & 广州小点</strong>：`深圳医保` 绑社康报销 <strong>75%～80%</strong>；`广州医保` 选社区医院（小点）报销 <strong>80%～85%</strong>。</li>
           <li>• <strong>官方“医保药品比价”神器</strong>：去药店买药前打开微信 <strong>`粤医保` -> “医保药品比价”</strong>，按价格从低到高查周边所有定点药店的实时医保结算底价，立省 50%+！</li>
-          <li>• <strong>“深圳惠民保”隐藏免费洗牙</strong>：参保人（88元/年）打开 <strong>`深圳惠民保` 公众号 -> 服务中心 -> 健康服务</strong>，每年可<strong>免费预约 1 次超声波洗牙或儿童涂氟</strong>（价值200元，洗一次牙直接回本两倍保费！）。</li>
+          <li>• <strong>“深圳惠民保”免费洗牙 & 广州“穗岁康”权益</strong>：`深圳惠民保`（88元/年）参保人每年可<strong>免费预约 1 次超声波洗牙</strong>（直接回本两倍！）；广州 `穗岁康` 参保人留意公众号个人中心健康管理/洁牙卡，自费创新药务必去官方指定服务药店才可报销。</li>
         </ul>
         <div class="flex flex-wrap gap-1.5 pt-3 border-t border-[var(--border)]">
           <button onclick="copyText('粤医保')" class="copy-btn px-2.5 py-1 text-xs rounded-lg bg-emerald-500/10 text-emerald-500 font-semibold hover:opacity-80">📋 小程序：粤医保(买药比价)</button>
           <button onclick="copyText('深圳惠民保')" class="copy-btn px-2.5 py-1 text-xs rounded-lg bg-blue-500/10 text-blue-500 font-semibold hover:opacity-80">📋 公众号：深圳惠民保(免费洗牙)</button>
-          <button onclick="copyText('广州医保')" class="copy-btn px-2.5 py-1 text-xs rounded-lg bg-[var(--secondary)] hover:opacity-80">📋 公众号：广州医保</button>
+          <button onclick="copyText('穗岁康')" class="copy-btn px-2.5 py-1 text-xs rounded-lg bg-amber-500/10 text-amber-500 font-semibold hover:opacity-80">📋 公众号：穗岁康</button>
         </div>
       </div>
 
@@ -433,38 +447,220 @@
           <span class="px-2.5 py-0.5 text-xs font-bold rounded-full bg-purple-500/15 text-purple-500">非深户/非广户常住也可享</span>
           <span class="text-xs font-semibold text-purple-500">价值 ¥500～¥1,800 全免费</span>
         </div>
-        <h3 class="text-base font-bold mb-2">🩺 国家公卫免费体检：两癌筛查 · 婚检孕检 · 长者体检</h3>
+        <h3 class="text-base font-bold mb-2">🩺 免费体检、免费大肠癌早筛 & 免费急救培训拿证</h3>
         <ul class="text-xs space-y-2 text-[var(--muted-foreground)] mb-4">
-          <li>• <strong>适龄女性免费“两癌”筛查</strong>：常住适龄女性可在各区妇幼保健院或社康免费做 HPV 检测 + 乳腺彩超。</li>
-          <li>• <strong>免费婚检 & 孕前优生检查</strong>：备孕或准婚夫妇（持居住证即可）免费享 20+ 项全套检查（含甲功、优生五项、B超等，市场价约1500元）并免费领叶酸。</li>
-          <li>• <strong>65岁以上长者每年1次免费体检</strong>：父母在广深常住满半年，到所在社康建档即可每年免费做血常规、肝肾功能、血脂、心电图、腹部B超全套体检！</li>
+          <li>• <strong>免费大肠癌/重点癌症早筛</strong>：广州部分区已扩至 <strong>40～74 岁</strong>常住居民免费粪便基因筛查（微信 `肠探` / 社区报名，阳性享绿色通道肠镜优惠）；深圳 <strong>45～74 岁</strong>常住居民通过 `深圳疾控` / 社康享免费高危评估与临床肠镜筛查！</li>
+          <li>• <strong>免费急救技能培训拿证（省 300～600 元！）</strong>：关注 **`深圳急救`** 公众号每年可抢<strong>全免费初级救护员培训并拿证</strong>；广州“5分钟社会急救圈”公益免费教 CPR 与 AED 实操。</li>
+          <li>• <strong>两癌筛查 / 婚检孕检 / 65+长者体检</strong>：适龄女性免费 HPV+乳腺B超；持居住证夫妇免费婚检孕检(价值约1500元)；65岁以上常住老人每年1次全套免费体检。</li>
         </ul>
+        <div class="flex flex-wrap gap-1.5 pt-3 border-t border-[var(--border)]">
+          <button onclick="copyText('深圳急救')" class="copy-btn px-2.5 py-1 text-xs rounded-lg bg-rose-500/10 text-rose-500 font-semibold hover:opacity-80">📋 公众号：深圳急救(免费考证)</button>
+          <button onclick="copyText('肠探')" class="copy-btn px-2.5 py-1 text-xs rounded-lg bg-[var(--secondary)] hover:opacity-80">📋 小程序：肠探(广州肠癌早筛)</button>
+          <button onclick="copyText('深圳疾控')" class="copy-btn px-2.5 py-1 text-xs rounded-lg bg-[var(--secondary)] hover:opacity-80">📋 公众号：深圳疾控</button>
+        </div>
       </div>
 
       <div class="deal-card bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 shadow-sm md:col-span-2" data-city="all">
-        <h3 class="text-base font-bold mb-2">👨‍👩‍👧‍👦 深圳颐年卡（60岁非深户可办！）· 广州长者卡 · 学生与少儿医保</h3>
+        <h3 class="text-base font-bold mb-2">👨‍👩‍👧‍👦 深圳颐年卡 · 广州长者卡 · 学生与少儿免费流感疫苗</h3>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs text-[var(--muted-foreground)]">
           <div class="p-3 rounded-xl bg-[var(--secondary)]">
             <div class="font-bold text-[var(--foreground)] mb-1">🧓 深圳智慧养老“颐年卡”</div>
-            <p>年满 <strong>60 周岁</strong>（<strong>含非深户、外地来深投靠子女父母！</strong>）即可在 `i深圳` 或平安口袋银行免费申领：享<strong>深圳全市地铁、公交全时段免费</strong>（刷脸过闸），全市公立公园与政府景区免票！</p>
+            <p>年满 <strong>60 周岁</strong>（<strong>含非深户、外地来深投靠父母！</strong>）在 `i深圳` 免费申领：享<strong>深圳全市地铁、公交全时段免费</strong>、公立公园与景区免票，且符合条件的 60+ 老人免费打流感疫苗！</p>
           </div>
           <div class="p-3 rounded-xl bg-[var(--secondary)]">
             <div class="font-bold text-[var(--foreground)] mb-1">👵 广州老年人优待卡</div>
-            <p>广州户籍或持广州居住证的年满 60 周岁长者可在 `穗好办` 申领：<strong>60～64 岁坐公交地铁水上巴士半价，65 岁及以上全免费</strong>，白云山、广州动物园、植物园等享半价或免票。</p>
+            <p>广州户籍或持居住证的年满 60 周岁长者可在 `穗好办` 申领：<strong>60～64 岁公交地铁半价，65 岁及以上全免费</strong>，白云山/动物园/植物园半价或免票；涉农区 65+ 老人免费打流感疫苗。</p>
           </div>
           <div class="p-3 rounded-xl bg-[var(--secondary)]">
-            <div class="font-bold text-[var(--foreground)] mb-1">🎓 大学生认证 & 少儿医保</div>
-            <p>在读大学生支付宝认证学信网享海底捞 69 折、Apple教育优惠叠加国补；广深新生儿出生规定时间内办<strong>少儿医保</strong>（约400~550元/年），享出生落地即追溯报销！</p>
+            <div class="font-bold text-[var(--foreground)] mb-1">💉 免费流感疫苗 & 少儿医保/学生优惠</div>
+            <p><strong>深圳财政全额买单</strong>：全市所有在校中小学生（含高中/职高）免费接种流感疫苗（广州涉农区农村中小学生同步全免）！在读大学生支付宝认证享海底捞69折、Apple教育优惠叠国补。</p>
           </div>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- ================= TAB 7: QUICK COPY TOOLS & TIMELINE ================= -->
+  <!-- ================= TAB 7: DEDICATED ONLINE / APP DEALS SECTION ================= -->
+  <div id="tab-online" class="tab-section hidden space-y-6">
+    <!-- Dedicated Section Banner -->
+    <div class="bg-gradient-to-r from-indigo-500/10 via-blue-500/10 to-purple-500/10 border border-indigo-500/30 rounded-2xl p-4 md:p-5">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+        <div>
+          <div class="flex items-center gap-2 mb-1">
+            <span class="px-2.5 py-0.5 text-xs font-bold rounded-full bg-indigo-600 text-white">独立栏目 · 全网通用</span>
+            <span class="text-xs font-medium text-indigo-600 dark:text-indigo-300">不限城市 · 手机 App 实操省大钱</span>
+          </div>
+          <h2 class="text-base md:text-lg font-bold">📱 网络与主流 App 线上薅羊毛专区</h2>
+          <p class="text-xs text-[var(--muted-foreground)] mt-0.5">
+            严格剔除“拉人头砍一刀”“看广告赚几分钱”等消耗时间的伪福利，只收录<strong>官方正规、几秒操作、一年立省上千元</strong>的网购/外卖/支付/通信/票务硬核攻略。
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Interactive 12306 Points Calculator + Airline Member Day Strip -->
+    <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 shadow-sm">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-[var(--border)]">
+        <div>
+          <h3 class="text-base font-bold">🚄 铁路 12306 畅行会员高倍积分回本计算器</h3>
+          <p class="text-xs text-[var(--muted-foreground)]">100积分=1元直接免费换“兑”字高铁票（首次满 10,000 分启用），测测你和父母每年能白拿多少钱车票！</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-3 text-xs">
+          <div class="inline-flex rounded-xl bg-[var(--secondary)] p-1 border border-[var(--border)]">
+            <button onclick="setRailTier(5)" id="rail-btn-5" class="px-2.5 py-1 rounded-lg font-semibold transition text-[var(--secondary-foreground)]">普通(5倍)</button>
+            <button onclick="setRailTier(10)" id="rail-btn-10" class="px-2.5 py-1 rounded-lg font-semibold transition bg-[var(--primary)] text-[var(--primary-foreground)]">14-28岁青年(10倍)</button>
+            <button onclick="setRailTier(15)" id="rail-btn-15" class="px-2.5 py-1 rounded-lg font-semibold transition text-[var(--secondary-foreground)]">60+岁老人(15倍)</button>
+          </div>
+          <div class="flex items-center gap-2">
+            <span>年高铁消费: <strong id="rail-spend-label">¥2,000</strong></span>
+            <input type="range" id="rail-spend" min="500" max="12000" step="100" value="2000" oninput="updateRailCalc()" class="w-28 accent-indigo-600">
+          </div>
+        </div>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-4 text-xs">
+        <div class="p-3.5 rounded-xl bg-[var(--secondary)]">
+          <div class="text-[var(--muted-foreground)]">年度累计积分</div>
+          <div id="rail-points" class="text-xl font-bold mt-1 text-indigo-500">20,000 积分</div>
+          <div id="rail-threshold-tip" class="text-emerald-500 mt-1">✅ 已达首次 10,000 分兑换门槛！</div>
+        </div>
+        <div class="p-3.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30">
+          <div class="font-semibold text-emerald-600 dark:text-emerald-400">可免费兑换车票价值</div>
+          <div id="rail-value" class="text-xl font-bold mt-1">¥200.0</div>
+          <div id="rail-discount" class="text-[var(--muted-foreground)] mt-1">相当于高铁票自带 <strong>9.0 折</strong>（可加8名受让人互换）</div>
+        </div>
+        <div class="p-3.5 rounded-xl bg-blue-500/10 border border-blue-500/30">
+          <div class="font-semibold text-blue-500">✈️ 广深主场 & 八大航司每月会员日</div>
+          <div class="mt-1.5 leading-relaxed text-[var(--muted-foreground)]">
+            <strong class="text-[var(--foreground)]">南航(广州)28日</strong> · <strong class="text-[var(--foreground)]">深航(深圳)12日</strong> · 东航18日 · 国航同月同日 · 海航8日 · 厦航9日 · 川航19日 · 春秋27日
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Online App Deals Cards Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <!-- Card 1: E-commerce Loop -->
+      <div class="deal-card bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 shadow-sm" data-city="all">
+        <div class="flex items-center justify-between mb-2">
+          <span class="px-2.5 py-0.5 text-xs font-bold rounded-full bg-indigo-500/15 text-indigo-500">线上App · 网购闭环</span>
+          <span class="text-xs font-semibold text-emerald-500">防假促销 + 返利 + 退差价</span>
+        </div>
+        <h3 class="text-base font-bold mb-2">🛒 网购省钱三步曲：查史低 → 官方返利 → 一键价保</h3>
+        <ul class="text-xs space-y-2 text-[var(--muted-foreground)] mb-4">
+          <li>• <strong>第 1 步（查历史底价）</strong>：下单前复制商品链接到 **`慢慢买`** 或 `什么值得买`，查看 180 天价格走势曲线，瞬间识破“先涨后降”假大促。</li>
+          <li>• <strong>第 2 步（官方返利不踩坑）</strong>：淘宝/天猫复制链接走阿里官方 **`一淘`** App 领隐藏券+拿集分宝返现；京东用 **`京粉`**；拼多多认准 **`百亿补贴` 品牌黑标** + 省钱月卡（坚决不碰砍一刀）。</li>
+          <li>• <strong>第 3 步（买后必点一键价保）</strong>：`京东 App -> 我的 -> 客户服务 -> 价格保护` 7～30天内降价支持<strong>多次一键退差价</strong>；淘宝找官方客服发 **`价保`** 同样一键退差！</li>
+        </ul>
+        <div class="flex flex-wrap gap-1.5 pt-3 border-t border-[var(--border)]">
+          <button onclick="copyText('慢慢买')" class="copy-btn px-2.5 py-1 text-xs rounded-lg bg-[var(--secondary)] hover:opacity-80">📋 App/小程序：慢慢买</button>
+          <button onclick="copyText('一淘')" class="copy-btn px-2.5 py-1 text-xs rounded-lg bg-indigo-500/10 text-indigo-500 font-semibold hover:opacity-80">📋 App：一淘(淘宝官方返利)</button>
+          <button onclick="copyText('京粉')" class="copy-btn px-2.5 py-1 text-xs rounded-lg bg-[var(--secondary)] hover:opacity-80">📋 小程序：京粉</button>
+          <button onclick="copyText('价格保护')" class="copy-btn px-2.5 py-1 text-xs rounded-lg bg-[var(--secondary)] hover:opacity-80">📋 京东搜：价格保护</button>
+        </div>
+      </div>
+
+      <!-- Card 2: 88VIP vs JD PLUS -->
+      <div class="deal-card bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 shadow-sm" data-city="all">
+        <div class="flex items-center justify-between mb-2">
+          <span class="px-2.5 py-0.5 text-xs font-bold rounded-full bg-amber-500/15 text-amber-500">线上App · 付费会员回本</span>
+          <span class="text-xs font-semibold text-amber-500">按需开卡轻松赚回数倍</span>
+        </div>
+        <h3 class="text-base font-bold mb-2">👑 淘宝 88VIP vs 京东 PLUS（生活服务包0元洗车/寄快递）</h3>
+        <ul class="text-xs space-y-2 text-[var(--muted-foreground)] mb-4">
+          <li>• <strong>淘宝 88VIP（淘气值≥1000 仅 ¥88/年）</strong>：核心必用<strong>全网退货包运费</strong>（单单最高补25元）+ 大牌/猫超95折 + 附赠<strong>饿了么吃货卡 + 网易云黑胶 + 优酷/芒果TV + 夸克网盘</strong> + 大额消费券，买衣服/听歌/点外卖极速回本！</li>
+          <li>• <strong>京东 PLUS 会员（隐藏神权益：生活服务包！）</strong>：除自营无限免邮与电器<strong>180天只换不修</strong>外，年卡附赠<strong>生活服务包积分</strong>，可 <strong>0 元兑换线下标准洗车、免费寄京东快递、家政保洁、洗衣洗鞋、超声波洁牙</strong>！</li>
+          <li>• <strong>决策建议</strong>：衣服退货多/吃饿了么选 88VIP；有车/自营电器/寄快递刚需选京东 PLUS。</li>
+        </ul>
+        <div class="flex flex-wrap gap-1.5 pt-3 border-t border-[var(--border)]">
+          <button onclick="copyText('88VIP')" class="copy-btn px-2.5 py-1 text-xs rounded-lg bg-[var(--secondary)] hover:opacity-80">📋 淘宝搜：88VIP</button>
+          <button onclick="copyText('PLUS会员')" class="copy-btn px-2.5 py-1 text-xs rounded-lg bg-[var(--secondary)] hover:opacity-80">📋 京东搜：PLUS会员</button>
+        </div>
+      </div>
+
+      <!-- Card 3: Takeout 3-way War -->
+      <div class="deal-card bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 shadow-sm" data-city="all">
+        <div class="flex items-center justify-between mb-2">
+          <span class="px-2.5 py-0.5 text-xs font-bold rounded-full bg-rose-500/15 text-rose-500">线上App · 外卖三雄补贴</span>
+          <span class="text-xs font-semibold text-rose-500">每单立省 ¥5～¥15</span>
+        </div>
+        <h3 class="text-base font-bold mb-2">🍔 外卖神券大战口令：京东外卖 · 淘宝闪购 · 美团外卖</h3>
+        <ul class="text-xs space-y-2 text-[var(--muted-foreground)] mb-4">
+          <li>• <strong>京东外卖</strong>：京东 App 搜 **`外卖777`** 进大额餐补会场；<strong>每晚 20:00</strong> 放满15减10/满40减20等神券，上午 10:00 有 PLUS/大学生专属餐补，可叠京豆与支付立减。</li>
+          <li>• <strong>淘宝闪购 & 饿了么</strong>：淘宝 App 首页进“小时达/闪购”或搜 **`淘宝闪购`**，叠加平台超级消费券常蹲出低价奶茶与商超生鲜秒杀。</li>
+          <li>• <strong>美团外卖 & 闪购</strong>：美团 App 搜 **`便宜吃666`** 或 `省钱券` 领天天神券并参与膨胀，上午 10:00 蹲美团买药/闪购 5 折券。<strong>下单前三家切换比价，谁券大用谁！</strong></li>
+        </ul>
+        <div class="flex flex-wrap gap-1.5 pt-3 border-t border-[var(--border)]">
+          <button onclick="copyText('外卖777')" class="copy-btn px-2.5 py-1 text-xs rounded-lg bg-rose-500/10 text-rose-500 font-semibold hover:opacity-80">📋 京东搜：外卖777</button>
+          <button onclick="copyText('淘宝闪购')" class="copy-btn px-2.5 py-1 text-xs rounded-lg bg-[var(--secondary)] hover:opacity-80">📋 淘宝搜：淘宝闪购</button>
+          <button onclick="copyText('便宜吃666')" class="copy-btn px-2.5 py-1 text-xs rounded-lg bg-[var(--secondary)] hover:opacity-80">📋 美团搜：便宜吃666</button>
+        </div>
+      </div>
+
+      <!-- Card 4: Zero-fee Payment & 62VIP -->
+      <div class="deal-card bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 shadow-sm" data-city="all">
+        <div class="flex items-center justify-between mb-2">
+          <span class="px-2.5 py-0.5 text-xs font-bold rounded-full bg-emerald-500/15 text-emerald-500">线上App · 零手续费防坑</span>
+          <span class="text-xs font-semibold text-emerald-500">告别 0.1% 提现/还款手续费</span>
+        </div>
+        <h3 class="text-base font-bold mb-2">💸 信用卡0手续费还款 · 云闪付62VIP · 微信/支付宝免费提现</h3>
+        <ul class="text-xs space-y-2 text-[var(--muted-foreground)] mb-4">
+          <li>• <strong>信用卡还款 0 手续费</strong>：彻底告别微信/支付宝 0.1% 还款费，用银联官方 **`云闪付`** App 还款全程 <strong>0 手续费</strong>！</li>
+          <li>• <strong>云闪付 `62VIP` 无脑回本</strong>：每月送 1 张 <strong>6 元回本券（1年72元）</strong>抵信用卡还款/话费/水电 + 6.2倍积点换立减金；蹲生日月满62减15或半价活动开卡稳赚！</li>
+          <li>• <strong>微信免费提现</strong>：在 **`微信支付有优惠`** 小程序用消费金币兑免费提现券；大额优先用银行卡进 **`零钱通`** 再原卡转出（0手续费）。</li>
+          <li>• <strong>支付宝免费提现</strong>：用蚂蚁积分兑免费提现额度，或通过 **`网商银行`** App 免费中转提现至名下任意主流银行卡！</li>
+        </ul>
+        <div class="flex flex-wrap gap-1.5 pt-3 border-t border-[var(--border)]">
+          <button onclick="copyText('62VIP')" class="copy-btn px-2.5 py-1 text-xs rounded-lg bg-emerald-500/10 text-emerald-500 font-semibold hover:opacity-80">📋 云闪付搜：62VIP</button>
+          <button onclick="copyText('微信支付有优惠')" class="copy-btn px-2.5 py-1 text-xs rounded-lg bg-[var(--secondary)] hover:opacity-80">📋 小程序：微信支付有优惠</button>
+          <button onclick="copyText('网商银行')" class="copy-btn px-2.5 py-1 text-xs rounded-lg bg-[var(--secondary)] hover:opacity-80">📋 App：网商银行</button>
+        </div>
+      </div>
+
+      <!-- Card 5: Telecom Points & Low-cost Plan -->
+      <div class="deal-card bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 shadow-sm" data-city="all">
+        <div class="flex items-center justify-between mb-2">
+          <span class="px-2.5 py-0.5 text-xs font-bold rounded-full bg-blue-500/15 text-blue-500">线上App · 话费/订阅止损</span>
+          <span class="text-xs font-semibold text-blue-500">一年立省 ¥500～¥1,000+</span>
+        </div>
+        <h3 class="text-base font-bold mb-2">📶 运营商沉睡积分变现 · 5~8元保号套餐 · 自动续费巡检</h3>
+        <ul class="text-xs space-y-2 text-[var(--muted-foreground)] mb-4">
+          <li>• <strong>立刻兑换运营商积分（36个月滚动清零！）</strong>：移动发短信 **`HF#10`** 至 `10086` 换话费并在 App 搜 **`网龄回馈`** 免费领影音会员；联通 App 交话费抵扣（月限10元）或发 `JFCZ#10` 至 `10010`；电信 App 领签到金豆与生日礼包。</li>
+          <li>• <strong>老号/副卡改 5～8 元“保号套餐”</strong>：拨打 `10086 / 10010 / 10000` 人工客服申请变更移动 8 元动感地带 / 联通或电信 5 元无忧卡，告别每月白交上百元话费！</li>
+          <li>• <strong>清理自动扣款 + 挽留半价术</strong>：每季度巡检微信（支付设置->自动续费）和支付宝（免密/自动扣款）；影音/网盘点取消续费时常弹出 <strong>5 折挽留价</strong>！</li>
+        </ul>
+        <div class="flex flex-wrap gap-1.5 pt-3 border-t border-[var(--border)]">
+          <button onclick="copyText('HF#10')" class="copy-btn px-2.5 py-1 text-xs rounded-lg bg-[var(--secondary)] hover:opacity-80">📋 移动短信：HF#10</button>
+          <button onclick="copyText('网龄回馈')" class="copy-btn px-2.5 py-1 text-xs rounded-lg bg-blue-500/10 text-blue-500 font-semibold hover:opacity-80">📋 移动App搜：网龄回馈</button>
+          <button onclick="copyText('JFCZ#10')" class="copy-btn px-2.5 py-1 text-xs rounded-lg bg-[var(--secondary)] hover:opacity-80">📋 联通短信：JFCZ#10</button>
+        </div>
+      </div>
+
+      <!-- Card 6: Deal Radar & Anti-trap Rules -->
+      <div class="deal-card bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 shadow-sm" data-city="all">
+        <div class="flex items-center justify-between mb-2">
+          <span class="px-2.5 py-0.5 text-xs font-bold rounded-full bg-purple-500/15 text-purple-500">授人以渔 · 正规线报工具</span>
+          <span class="text-xs font-semibold text-purple-500">理性薅羊毛防反薅</span>
+        </div>
+        <h3 class="text-base font-bold mb-2">📡 正规好价线报工具 & 线上薅羊毛三条防坑底线</h3>
+        <ul class="text-xs space-y-2 text-[var(--muted-foreground)] mb-4">
+          <li>• <strong>`什么值得买 (SMZDM)` App</strong>：给真正刚需品（如抽纸/咖啡豆/数码）订阅关键词降价提醒，同时查看“白菜专区”与银行/外卖羊毛汇总帖。</li>
+          <li>• <strong>12306 提前加“受让人”</strong>：激活 `铁路12306` 会员当天就把父母/伴侣加为受让人（需60天公示期），帮 60+ 父母攒的 <strong>15倍高铁积分</strong>就能直接互换车票！</li>
+          <li>• <strong>防反薅三条底线</strong>：① 算清时间成本（绝不为了几毛钱看广告/砍一刀）；② 只走官方 App/官方短信（拒点不明“积分清零”钓鱼链接）；③ <strong>不买非刚需，直接立省 100%！</strong></li>
+        </ul>
+        <div class="flex flex-wrap gap-1.5 pt-3 border-t border-[var(--border)]">
+          <button onclick="copyText('什么值得买')" class="copy-btn px-2.5 py-1 text-xs rounded-lg bg-purple-500/10 text-purple-500 font-semibold hover:opacity-80">📋 App：什么值得买</button>
+          <button onclick="copyText('铁路12306')" class="copy-btn px-2.5 py-1 text-xs rounded-lg bg-[var(--secondary)] hover:opacity-80">📋 App：铁路12306</button>
+          <button onclick="copyText('南方航空')" class="copy-btn px-2.5 py-1 text-xs rounded-lg bg-[var(--secondary)] hover:opacity-80">📋 App：南方航空(28日)</button>
+          <button onclick="copyText('深圳航空')" class="copy-btn px-2.5 py-1 text-xs rounded-lg bg-[var(--secondary)] hover:opacity-80">📋 App：深圳航空(12日)</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= TAB 8: QUICK COPY TOOLS & TIMELINE ================= -->
   <div id="tab-tools" class="tab-section hidden space-y-6">
     <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 shadow-sm">
-      <h3 class="text-base font-bold mb-1">📱 广深打工人必装 App / 小程序一键复制速查表</h3>
+      <h3 class="text-base font-bold mb-1">📱 广深打工人 & 线上省钱必装 App / 小程序一键复制速查表</h3>
       <p class="text-xs text-[var(--muted-foreground)] mb-4">点击任意标签即可自动复制名称，直接去微信、支付宝或应用商店粘贴搜索</p>
       <div class="overflow-x-auto">
         <table class="w-full text-left border-collapse text-xs">
@@ -473,16 +669,15 @@
               <th class="py-2.5 px-3">功能分类</th>
               <th class="py-2.5 px-3">深圳必备入口 (点击复制)</th>
               <th class="py-2.5 px-3">广州必备入口 (点击复制)</th>
-              <th class="py-2.5 px-3">广深通用神器 (点击复制)</th>
+              <th class="py-2.5 px-3">两地 / 全网通用神器 (点击复制)</th>
             </tr>
           </thead>
           <tbody class="divide-y divide-[var(--border)]">
             <tr>
-              <td class="py-2.5 px-3 font-semibold">政务与场馆预约</td>
+              <td class="py-2.5 px-3 font-semibold">政务与补贴</td>
               <td class="py-2.5 px-3 space-x-1">
                 <button onclick="copyText('i深圳')" class="copy-btn px-2 py-1 rounded bg-blue-500/10 text-blue-500 font-medium">📋 i深圳</button>
-                <button onclick="copyText('福田文体通')" class="copy-btn px-2 py-1 rounded bg-[var(--secondary)]">📋 福田文体通</button>
-                <button onclick="copyText('南山文体通')" class="copy-btn px-2 py-1 rounded bg-[var(--secondary)]">📋 南山文体通</button>
+                <button onclick="copyText('青年驿站')" class="copy-btn px-2 py-1 rounded bg-[var(--secondary)]">📋 青年驿站</button>
               </td>
               <td class="py-2.5 px-3 space-x-1">
                 <button onclick="copyText('穗好办')" class="copy-btn px-2 py-1 rounded bg-amber-500/10 text-amber-500 font-medium">📋 穗好办</button>
@@ -490,35 +685,52 @@
               </td>
               <td class="py-2.5 px-3 space-x-1">
                 <button onclick="copyText('粤省事')" class="copy-btn px-2 py-1 rounded bg-[var(--secondary)]">📋 粤省事</button>
+                <button onclick="copyText('育儿补贴')" class="copy-btn px-2 py-1 rounded bg-purple-500/10 text-purple-500 font-medium">📋 育儿补贴</button>
+                <button onclick="copyText('个人所得税')" class="copy-btn px-2 py-1 rounded bg-[var(--secondary)]">📋 个人所得税</button>
+              </td>
+            </tr>
+            <tr>
+              <td class="py-2.5 px-3 font-semibold">医保与早筛急救</td>
+              <td class="py-2.5 px-3 space-x-1">
+                <button onclick="copyText('深圳惠民保')" class="copy-btn px-2 py-1 rounded bg-blue-500/10 text-blue-500 font-medium">📋 深圳惠民保</button>
+                <button onclick="copyText('深圳急救')" class="copy-btn px-2 py-1 rounded bg-[var(--secondary)]">📋 深圳急救</button>
+              </td>
+              <td class="py-2.5 px-3 space-x-1">
+                <button onclick="copyText('穗岁康')" class="copy-btn px-2 py-1 rounded bg-amber-500/10 text-amber-500 font-medium">📋 穗岁康</button>
+                <button onclick="copyText('肠探')" class="copy-btn px-2 py-1 rounded bg-[var(--secondary)]">📋 肠探</button>
+              </td>
+              <td class="py-2.5 px-3">
+                <button onclick="copyText('粤医保')" class="copy-btn px-2 py-1 rounded bg-emerald-500/10 text-emerald-500 font-medium">📋 粤医保(买药比价)</button>
               </td>
             </tr>
             <tr>
               <td class="py-2.5 px-3 font-semibold">工会隐藏福利</td>
               <td class="py-2.5 px-3">
-                <button onclick="copyText('深i工')" class="copy-btn px-2 py-1 rounded bg-blue-500/10 text-blue-500 font-medium">📋 深i工 (深圳工会)</button>
+                <button onclick="copyText('深i工')" class="copy-btn px-2 py-1 rounded bg-blue-500/10 text-blue-500 font-medium">📋 深i工 (积分优购)</button>
               </td>
               <td class="py-2.5 px-3">
-                <button onclick="copyText('穗工惠')" class="copy-btn px-2 py-1 rounded bg-amber-500/10 text-amber-500 font-medium">📋 穗工惠 (广州工会)</button>
+                <button onclick="copyText('穗工惠')" class="copy-btn px-2 py-1 rounded bg-amber-500/10 text-amber-500 font-medium">📋 穗工惠</button>
               </td>
               <td class="py-2.5 px-3">
                 <button onclick="copyText('粤工惠')" class="copy-btn px-2 py-1 rounded bg-[var(--secondary)]">📋 粤工惠</button>
               </td>
             </tr>
             <tr>
-              <td class="py-2.5 px-3 font-semibold">交通与出行</td>
-              <td class="py-2.5 px-3">
-                <button onclick="copyText('深圳通')" class="copy-btn px-2 py-1 rounded bg-[var(--secondary)]">📋 深圳通</button>
-              </td>
-              <td class="py-2.5 px-3">
-                <button onclick="copyText('羊城通')" class="copy-btn px-2 py-1 rounded bg-[var(--secondary)]">📋 羊城通</button>
+              <td class="py-2.5 px-3 font-semibold">交通与碳积分</td>
+              <td class="py-2.5 px-3 space-x-1">
+                <button onclick="copyText('低碳星球')" class="copy-btn px-2 py-1 rounded bg-[var(--secondary)]">📋 低碳星球</button>
+                <button onclick="copyText('深巴出行')" class="copy-btn px-2 py-1 rounded bg-[var(--secondary)]">📋 深巴出行</button>
               </td>
               <td class="py-2.5 px-3 space-x-1">
-                <button onclick="copyText('云闪付')" class="copy-btn px-2 py-1 rounded bg-[var(--secondary)]">📋 云闪付</button>
-                <button onclick="copyText('如祺出行')" class="copy-btn px-2 py-1 rounded bg-[var(--secondary)]">📋 如祺出行</button>
+                <button onclick="copyText('羊城通乘车码')" class="copy-btn px-2 py-1 rounded bg-[var(--secondary)]">📋 羊城通乘车码</button>
+              </td>
+              <td class="py-2.5 px-3 space-x-1">
+                <button onclick="copyText('铁路12306')" class="copy-btn px-2 py-1 rounded bg-[var(--secondary)]">📋 铁路12306</button>
+                <button onclick="copyText('易安检')" class="copy-btn px-2 py-1 rounded bg-[var(--secondary)]">📋 易安检</button>
               </td>
             </tr>
             <tr>
-              <td class="py-2.5 px-3 font-semibold">夜校与免费知网</td>
+              <td class="py-2.5 px-3 font-semibold">夜校、琴房与知网</td>
               <td class="py-2.5 px-3 space-x-1">
                 <button onclick="copyText('深圳图书馆')" class="copy-btn px-2 py-1 rounded bg-[var(--secondary)]">📋 深圳图书馆</button>
                 <button onclick="copyText('深圳市文化馆')" class="copy-btn px-2 py-1 rounded bg-[var(--secondary)]">📋 深圳市文化馆</button>
@@ -528,35 +740,63 @@
                 <button onclick="copyText('广州市文化馆')" class="copy-btn px-2 py-1 rounded bg-[var(--secondary)]">📋 广州市文化馆</button>
               </td>
               <td class="py-2.5 px-3">
-                <button onclick="copyText('中国国家数字图书馆')" class="copy-btn px-2 py-1 rounded bg-[var(--secondary)]">📋 国家数字图书馆</button>
+                <button onclick="copyText('党群服务中心')" class="copy-btn px-2 py-1 rounded bg-[var(--secondary)]">📋 党群服务中心</button>
               </td>
             </tr>
-            <tr>
-              <td class="py-2.5 px-3 font-semibold">超市盲盒与消费券</td>
-              <td class="py-2.5 px-3 space-x-1">
-                <button onclick="copyText('深圳本地宝')" class="copy-btn px-2 py-1 rounded bg-[var(--secondary)]">📋 深圳本地宝</button>
-                <button onclick="copyText('深圳以旧换新')" class="copy-btn px-2 py-1 rounded bg-[var(--secondary)]">📋 深圳以旧换新</button>
+            <tr class="bg-indigo-500/5">
+              <td class="py-2.5 px-3 font-bold text-indigo-600 dark:text-indigo-300">📱 独立线上App羊毛</td>
+              <td class="py-2.5 px-3">
+                <button onclick="copyText('深圳航空')" class="copy-btn px-2 py-1 rounded bg-[var(--secondary)]">📋 深航(12日)</button>
               </td>
-              <td class="py-2.5 px-3 space-x-1">
-                <button onclick="copyText('广州本地宝')" class="copy-btn px-2 py-1 rounded bg-[var(--secondary)]">📋 广州本地宝</button>
-                <button onclick="copyText('粤焕新')" class="copy-btn px-2 py-1 rounded bg-[var(--secondary)]">📋 粤焕新</button>
+              <td class="py-2.5 px-3">
+                <button onclick="copyText('南方航空')" class="copy-btn px-2 py-1 rounded bg-[var(--secondary)]">📋 南航(28日)</button>
               </td>
-              <td class="py-2.5 px-3 space-x-1">
-                <button onclick="copyText('惜食魔法袋')" class="copy-btn px-2 py-1 rounded bg-emerald-500/10 text-emerald-500 font-medium">📋 惜食魔法袋</button>
-                <button onclick="copyText('米粒盒子')" class="copy-btn px-2 py-1 rounded bg-[var(--secondary)]">📋 米粒盒子</button>
+              <td class="py-2.5 px-3 flex flex-wrap gap-1">
+                <button onclick="copyText('一淘')" class="copy-btn px-2 py-1 rounded bg-indigo-500/15 text-indigo-600 dark:text-indigo-300 font-medium">📋 一淘</button>
+                <button onclick="copyText('慢慢买')" class="copy-btn px-2 py-1 rounded bg-[var(--secondary)]">📋 慢慢买</button>
+                <button onclick="copyText('什么值得买')" class="copy-btn px-2 py-1 rounded bg-[var(--secondary)]">📋 什么值得买</button>
+                <button onclick="copyText('云闪付')" class="copy-btn px-2 py-1 rounded bg-[var(--secondary)]">📋 云闪付(62VIP)</button>
+                <button onclick="copyText('微信支付有优惠')" class="copy-btn px-2 py-1 rounded bg-[var(--secondary)]">📋 微信支付有优惠</button>
+                <button onclick="copyText('网商银行')" class="copy-btn px-2 py-1 rounded bg-[var(--secondary)]">📋 网商银行</button>
               </td>
             </tr>
           </tbody>
         </table>
       </div>
     </div>
+
+    <!-- Golden Timeline Card -->
+    <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 shadow-sm">
+      <h3 class="text-base font-bold mb-3">⏰ 每日 / 每周 / 每月黄金“薅羊毛”时间轴</h3>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+        <div class="p-3.5 rounded-xl bg-[var(--secondary)]">
+          <div class="font-bold text-blue-500 mb-1">🌅 每天 09:00–12:00</div>
+          <p class="text-[var(--muted-foreground)]">广深各区政府消费券、体育场馆免费号、京东PLUS/大学生外卖券与美团闪购5折券开抢。</p>
+        </div>
+        <div class="p-3.5 rounded-xl bg-[var(--secondary)]">
+          <div class="font-bold text-amber-500 mb-1">🌆 每天 16:00–20:00</div>
+          <p class="text-[var(--muted-foreground)]">16:00–18:00 抢剩菜盲盒；19:30起超市第一轮打折；<strong>20:00起</strong>京东外卖神券放券 + <strong>广深市政路边夜间免费停车开始</strong>！</p>
+        </div>
+        <div class="p-3.5 rounded-xl bg-[var(--secondary)]">
+          <div class="font-bold text-emerald-500 mb-1">🌙 每天 21:00+ & 每周固定日</div>
+          <p class="text-[var(--muted-foreground)]">永旺/盒马/胖永辉深度5折清仓；周一麦当劳、周二永旺/达美乐7折、周三招行5折/深i工抢票、周四KFC。</p>
+        </div>
+        <div class="p-3.5 rounded-xl bg-indigo-500/10 border border-indigo-500/20">
+          <div class="font-bold text-indigo-500 mb-1">📅 每月/每年必蹲节点</div>
+          <p class="text-[var(--muted-foreground)]">航司会员日（<strong>12日深航 / 28日南航</strong>等）；3月/9月抢市民夜校；年底前兑清运营商积分与当年国家育儿补贴。</p>
+        </div>
+      </div>
+    </div>
   </div>
 
   <script>
-    const tabs = ['gov', 'transit', 'food', 'culture', 'bank', 'health', 'tools'];
+    const tabs = ['gov', 'transit', 'food', 'culture', 'bank', 'health', 'online', 'tools'];
+    let currentTab = 'gov';
     let currentCity = 'all';
+    let currentRailTier = 10;
 
     function switchTab(activeTab) {
+      currentTab = activeTab;
       tabs.forEach(t => {
         const section = document.getElementById('tab-' + t);
         const btn = document.getElementById('tab-btn-' + t);
@@ -565,7 +805,11 @@
           btn.className = 'px-3.5 py-2 rounded-lg text-xs md:text-sm font-semibold transition bg-[var(--primary)] text-[var(--primary-foreground)]';
         } else {
           section.classList.add('hidden');
-          btn.className = 'px-3.5 py-2 rounded-lg text-xs md:text-sm font-semibold transition bg-[var(--secondary)] text-[var(--secondary-foreground)]';
+          if (t === 'online') {
+            btn.className = 'px-3.5 py-2 rounded-lg text-xs md:text-sm font-semibold transition bg-indigo-500/15 text-indigo-600 dark:text-indigo-300 border border-indigo-500/30';
+          } else {
+            btn.className = 'px-3.5 py-2 rounded-lg text-xs md:text-sm font-semibold transition bg-[var(--secondary)] text-[var(--secondary-foreground)]';
+          }
         }
       });
     }
@@ -587,6 +831,8 @@
       const q = query.trim().toLowerCase();
       if (q.length > 0) {
         tabs.forEach(t => document.getElementById('tab-' + t).classList.remove('hidden'));
+      } else {
+        switchTab(currentTab);
       }
       applyFilters(q);
     }
@@ -607,7 +853,7 @@
     function copyText(text) {
       navigator.clipboard.writeText(text).then(() => {
         const toast = document.getElementById('copy-toast');
-        toast.textContent = '✅ 已复制「' + text + '」，可直接去微信/支付宝/抖音粘贴搜索！';
+        toast.textContent = '✅ 已复制「' + text + '」，可直接去对应 App / 微信 / 短信粘贴使用！';
         toast.classList.remove('hidden');
         setTimeout(() => toast.classList.add('hidden'), 2400);
       });
@@ -643,6 +889,41 @@
       document.getElementById('calc-sz-total').innerHTML = '¥' + szPaid.toFixed(1) + ' <span class="text-xs font-normal text-emerald-500">(省 ¥' + szSaved.toFixed(1) + ')</span>';
     }
 
+    function setRailTier(tier) {
+      currentRailTier = tier;
+      [5, 10, 15].forEach(t => {
+        const btn = document.getElementById('rail-btn-' + t);
+        if (t === tier) {
+          btn.className = 'px-2.5 py-1 rounded-lg font-semibold transition bg-[var(--primary)] text-[var(--primary-foreground)]';
+        } else {
+          btn.className = 'px-2.5 py-1 rounded-lg font-semibold transition text-[var(--secondary-foreground)]';
+        }
+      });
+      updateRailCalc();
+    }
+
+    function updateRailCalc() {
+      const spend = parseInt(document.getElementById('rail-spend').value, 10);
+      document.getElementById('rail-spend-label').textContent = '¥' + spend.toLocaleString();
+      const points = spend * currentRailTier;
+      const yuanValue = points / 100;
+      const discountLabel = (10 - currentRailTier * 0.1).toFixed(1);
+
+      document.getElementById('rail-points').textContent = points.toLocaleString() + ' 积分';
+      document.getElementById('rail-value').textContent = '¥' + yuanValue.toFixed(1);
+      document.getElementById('rail-discount').innerHTML = '相当于高铁票自带 <strong>' + discountLabel + ' 折</strong>（可加8名受让人互换）';
+
+      const tipEl = document.getElementById('rail-threshold-tip');
+      if (points >= 10000) {
+        tipEl.textContent = '✅ 已达首次 10,000 分兑换门槛，可直接免费换“兑”字车票！';
+        tipEl.className = 'text-emerald-500 mt-1';
+      } else {
+        const needYuan = Math.ceil((10000 - points) / currentRailTier);
+        tipEl.textContent = '⏳ 距首次 10,000 分门槛还差约 ¥' + needYuan + ' 车票消费';
+        tipEl.className = 'text-amber-500 mt-1';
+      }
+    }
+
     function updateSupermarketRadar(val) {
       const hour = parseFloat(val);
       const h = Math.floor(hour);
@@ -665,7 +946,14 @@
           items: '必抢：日日鲜牛奶、瑞士卷、轻食沙拉、鲜肉'
         },
         {
-          name: '惜食魔法袋 / 米粒盒子 (剩菜盲盒)',
+          name: '永辉超市（胖东来调改店）',
+          status: hour < 19.5 ? '正价热销中（DL商品+现制烘焙）' : (hour < 20.5 ? '🔥 熟食/烘焙陆续开启日清打折' : '⚡ 晚间烘焙熟食深度日清清仓！'),
+          badge: hour < 19.5 ? '正价' : (hour < 20.5 ? '开始日清' : '日清特价'),
+          color: hour < 19.5 ? 'text-[var(--muted-foreground)]' : (hour < 20.5 ? 'text-amber-500 font-bold' : 'text-emerald-500 font-bold'),
+          items: '必抢：核桃满满欧包、现卤熟食、鲜切果盘'
+        },
+        {
+          name: '惜食魔法袋 / 米粒盒子 (盲盒)',
           status: (hour >= 16 && hour <= 18.5) ? '⚡ 高峰放货期！速打开小程序抢订' : (hour >= 20 ? '🛍️ 到店核销自提时段 (3~4折)' : '等待放货或余量捡漏'),
           badge: (hour >= 16 && hour <= 18.5) ? '正在放货!' : '3~4折盲盒',
           color: (hour >= 16 && hour <= 18.5) ? 'text-emerald-500 font-bold' : 'text-blue-500 font-semibold',
@@ -679,6 +967,13 @@
           items: '必抢：鲜排骨、潮汕牛肉、有机叶菜、冰鲜水产'
         },
         {
+          name: '朴朴超市 / 小象超市 (前置仓)',
+          status: hour < 20 ? '日常满减券30分钟送达' : '🔥 线上“晚间特惠”鲜食/鲜奶 6～8 折',
+          badge: hour < 20 ? '即时满减' : '晚间6~8折',
+          color: hour < 20 ? 'text-blue-500 font-semibold' : 'text-emerald-500 font-bold',
+          items: '必抢：冷藏鲜奶、时令蔬菜、晚间清仓烘焙'
+        },
+        {
           name: '沃尔玛 / 华润 Olé 精品超市',
           status: hour < 19.5 ? '正价时段' : (hour < 20.5 ? '🔥 熟食烤鸡/欧包 7.5折黄标' : '⚡ 晚间打包清仓果蔬袋 & 6折欧包'),
           badge: hour < 19.5 ? '正价' : (hour < 20.5 ? '7.5折' : '6折清仓'),
@@ -686,11 +981,11 @@
           items: '必抢：沃尔玛现烤整鸡、Olé 乳酪欧包与切盒水果'
         },
         {
-          name: '山姆会员店 (Sam\'s Club)',
-          status: '货架尾数 .1 黄标换季清仓 (3~5折) + 云闪付银行满减',
-          badge: '.1黄标清仓',
+          name: '好特卖 / 山姆 (.1黄标尾货)',
+          status: '好特卖全天 2～5 折临期尾货 · 山姆尾数 .1 黄标换季清仓',
+          badge: '全天硬折扣',
           color: 'text-purple-500 font-semibold',
-          items: '必看：货架尾数 .1 元清仓特价签、云闪付满300减30~50券'
+          items: '必看：好特卖大牌饮料零食 · 山姆.1价签+云闪付满减'
         }
       ];
 
@@ -709,8 +1004,9 @@
       `).join('');
     }
 
-    // Initialize calculators on load
+    // Initialize interactive widgets on load
     updateTransitCalc();
+    updateRailCalc();
     updateSupermarketRadar(20.5);
   </script>
 </body>
